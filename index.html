@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Speech Synthesis & G2P Audio Outputs</title>
+  <title>Speech Synthesis &amp; G2P Audio Outputs</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -14,14 +14,26 @@
       line-height: 1.6;
     }
     .container {
-      max-width: 800px;
+      max-width: 920px;
       margin: 0 auto;
     }
     h1 {
-      font-size: 1.8rem;
+      font-size: 1.85rem;
       font-weight: 700;
-      margin-bottom: 30px;
+      margin-bottom: 10px;
       padding-bottom: 15px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .subtitle {
+      color: #4b5563;
+      font-size: 0.95rem;
+      margin-bottom: 28px;
+    }
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin: 36px 0 16px;
+      padding-bottom: 8px;
       border-bottom: 1px solid #e5e7eb;
     }
     .item {
@@ -86,8 +98,85 @@
       grid-template-columns: 1fr 1fr;
       gap: 12px;
     }
-    @media (max-width: 600px) {
-      .grid-2 {
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .utt-card {
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+      padding: 14px;
+      margin-top: 14px;
+      background: #fcfcfd;
+    }
+    .utt-persian {
+      direction: rtl;
+      text-align: right;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #111827;
+      margin: 4px 0 10px;
+    }
+    .utt-id {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      color: #6b7280;
+    }
+    .timeline-card {
+      border: 1px solid #e5e7eb;
+      border-left: 4px solid #2563eb;
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      background: #ffffff;
+    }
+    .timeline-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .timeline-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #111827;
+    }
+    .timeline-date {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #1d4ed8;
+      background: #eff6ff;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+    .timeline-meta {
+      font-size: 0.86rem;
+      color: #4b5563;
+      margin-bottom: 8px;
+    }
+    .timeline-body {
+      font-size: 0.92rem;
+      color: #374151;
+    }
+    .timeline-body ul {
+      margin: 6px 0 0 18px;
+      padding: 0;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: #f3f4f6;
+      color: #374151;
+      margin-right: 6px;
+    }
+    @media (max-width: 720px) {
+      .grid-2, .grid-3 {
         grid-template-columns: 1fr;
       }
     }
@@ -96,11 +185,14 @@
 <body>
   <div class="container">
     <h1>Speech Synthesis &amp; G2P Audio Outputs</h1>
+    <div class="subtitle">
+      Team showcase &amp; chronological experiment log for Persian/English TTS and G2P models (Nov 6 &ndash; Dec 9, 2026).
+    </div>
 
     <!-- Output 1: Melika Parhiz - Persian G2P VITS -->
     <div class="item">
       <h2>1. Persian G2P with VITS TTS</h2>
-      <div class="author">By: Melika Parhiz</div>
+      <div class="author">By: Melika Parhiz &bull; 2026-11-06</div>
       <div class="desc">
         End-to-end single-speaker Persian text-to-speech system using Coqui VITS with an explicit Homo-GE2PE grapheme-to-phoneme front-end, trained on the 114-hour ManaTTS corpus.
       </div>
@@ -118,7 +210,7 @@
     <!-- Output 2: Soroush Soleimani - ByT5 G2P -->
     <div class="item">
       <h2>2. Persian G2P with ByT5 Fine-Tuning</h2>
-      <div class="author">By: Soroush Soleimani</div>
+      <div class="author">By: Soroush Soleimani &bull; 2026-11-06</div>
       <div class="desc">
         Byte-level sequence-to-sequence ByT5 model fine-tuned on 115K+ entries from KaamelDict to recover unwritten short vowels (/e/, /o/), Ezafe enclitics (-e-), and consonant gemination in Persian.
       </div>
@@ -142,7 +234,7 @@
     <!-- Output 3: Melika Parhiz - English TTS VITS -->
     <div class="item">
       <h2>3. English TTS using VITS (Local Implementation)</h2>
-      <div class="author">By: Melika Parhiz</div>
+      <div class="author">By: Melika Parhiz &bull; 2026-11-06</div>
       <div class="desc">
         Local training and synthesis pipeline for single-speaker English Text-to-Speech using VITS architecture on the LJSpeech-1.1 dataset with Monotonic Alignment Search (MAS).
       </div>
@@ -158,7 +250,7 @@
     <!-- Output 4: Soroush Soleimani - F5-TTS -->
     <div class="item">
       <h2>4. F5-TTS Architecture Analysis &amp; Fine-Tuning</h2>
-      <div class="author">By: Soroush Soleimani</div>
+      <div class="author">By: Soroush Soleimani &bull; 2026-11-06</div>
       <div class="desc">
         Mathematical analysis and end-to-end fine-tuning workflow for F5-TTS non-autoregressive Flow Matching speech synthesis using Diffusion Transformer (DiT) and ConvNeXt-V2 backbone.
       </div>
@@ -170,6 +262,182 @@
       <div class="audio-block">
         <span class="audio-label">Output Audio (sentence1_vits_high_mos.wav):</span>
         <audio controls src="audio/sentence1_vits_high_mos.wav"></audio>
+      </div>
+    </div>
+
+    <!-- Output 5: Melika Parhiz - Persian ESPnet2 Full-Band VITS (60k) -->
+    <div class="item">
+      <h2>5. Persian ESPnet2 Full-Band VITS &mdash; 60k Quality Samples</h2>
+      <div class="author">By: Melika Parhiz &bull; 2026-12-09</div>
+      <div class="desc">
+        <strong>Test Goal:</strong> Train an ESPnet2 full-band VITS model (44.1 kHz, 16-bit mono PCM WAV) on 8,000 ManaTTS utterances for 60,000 iterations and qualitatively compare 3 held-out Persian utterances across three VITS inference profiles:
+        <span class="badge">Crisp (noise=0.25, dur=0.60)</span>
+        <span class="badge">Balanced (noise=0.40, dur=0.70)</span>
+        <span class="badge">Expressive (noise=0.55, dur=0.80)</span>
+      </div>
+      <div class="links">
+        <a href="https://www.kaggle.com/code/melikaparhiz/persian-espnet2-vits-quality-60k" target="_blank" rel="noopener">Kaggle: persian-espnet2-vits-quality-60k</a>
+        &bull;
+        <a href="audio/espnet2_60k/transcripts.csv" target="_blank" rel="noopener">transcripts.csv</a>
+        &bull;
+        <a href="audio/espnet2_60k/manifest.json" target="_blank" rel="noopener">manifest.json</a>
+      </div>
+
+      <div class="utt-card">
+        <div class="utt-id">Sample A &bull; manatts_1-112_3ae7d2122b</div>
+        <div class="utt-persian">به صورت چاپ درشت‌خط برای افراد کم‌بینا</div>
+        <div class="grid-3">
+          <div class="audio-block">
+            <span class="audio-label">Crisp (0.25 / 0.60)</span>
+            <audio controls src="audio/espnet2_60k/decode_crisp_60k__manatts_1-112_3ae7d2122b.wav"></audio>
+          </div>
+          <div class="audio-block">
+            <span class="audio-label">Balanced (0.40 / 0.70)</span>
+            <audio controls src="audio/espnet2_60k/decode_balanced_60k__manatts_1-112_3ae7d2122b.wav"></audio>
+          </div>
+          <div class="audio-block">
+            <span class="audio-label">Expressive (0.55 / 0.80)</span>
+            <audio controls src="audio/espnet2_60k/decode_expressive_60k__manatts_1-112_3ae7d2122b.wav"></audio>
+          </div>
+        </div>
+      </div>
+
+      <div class="utt-card">
+        <div class="utt-id">Sample B &bull; manatts_1-7_4fb68df5cf</div>
+        <div class="utt-persian">دروغ چرا، به نظر نگارنده</div>
+        <div class="grid-3">
+          <div class="audio-block">
+            <span class="audio-label">Crisp (0.25 / 0.60)</span>
+            <audio controls src="audio/espnet2_60k/decode_crisp_60k__manatts_1-7_4fb68df5cf.wav"></audio>
+          </div>
+          <div class="audio-block">
+            <span class="audio-label">Balanced (0.40 / 0.70)</span>
+            <audio controls src="audio/espnet2_60k/decode_balanced_60k__manatts_1-7_4fb68df5cf.wav"></audio>
+          </div>
+          <div class="audio-block">
+            <span class="audio-label">Expressive (0.55 / 0.80)</span>
+            <audio controls src="audio/espnet2_60k/decode_expressive_60k__manatts_1-7_4fb68df5cf.wav"></audio>
+          </div>
+        </div>
+      </div>
+
+      <div class="utt-card">
+        <div class="utt-id">Sample C &bull; manatts_104-48_ad27f57977</div>
+        <div class="utt-persian">بر اساس آموزش‌هایی که به ما داده‌شده است؛ گلبال یک ورزش بی‌هوازی به حساب می‌آید که تمام پارامترهای آمادگی جسمانی را باید در بر داشته باشد.</div>
+        <div class="grid-3">
+          <div class="audio-block">
+            <span class="audio-label">Crisp (0.25 / 0.60)</span>
+            <audio controls src="audio/espnet2_60k/decode_crisp_60k__manatts_104-48_ad27f57977.wav"></audio>
+          </div>
+          <div class="audio-block">
+            <span class="audio-label">Balanced (0.40 / 0.70)</span>
+            <audio controls src="audio/espnet2_60k/decode_balanced_60k__manatts_104-48_ad27f57977.wav"></audio>
+          </div>
+          <div class="audio-block">
+            <span class="audio-label">Expressive (0.55 / 0.80)</span>
+            <audio controls src="audio/espnet2_60k/decode_expressive_60k__manatts_104-48_ad27f57977.wav"></audio>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chronological Experiment & Test Log -->
+    <h2 class="section-title">Chronological Test &amp; Experiment Log (Nov 6 &ndash; Dec 9, 2026)</h2>
+
+    <div class="timeline-card">
+      <div class="timeline-header">
+        <span class="timeline-title">Test 1: Initial Baseline Showcase (Persian VITS, ByT5 G2P, English VITS, F5-TTS)</span>
+        <span class="timeline-date">2026-11-06</span>
+      </div>
+      <div class="timeline-meta">Owners: Melika Parhiz &amp; Soroush Soleimani &bull; Repo: <code>tts-showcase</code></div>
+      <div class="timeline-body">
+        <strong>Test Goal:</strong> Establish initial end-to-end TTS &amp; G2P baselines across Coqui VITS (ManaTTS 114h), ByT5 G2P (115K+ KaamelDict), English LJSpeech VITS, and F5-TTS Flow Matching.
+      </div>
+    </div>
+
+    <div class="timeline-card">
+      <div class="timeline-header">
+        <span class="timeline-title">Test 2: Persian VITS + Piper Fine-Tuning &amp; 3 Zero-Init Upgrades (5-Sentence Benchmark)</span>
+        <span class="timeline-date">2026-11-14 &ndash; 2026-11-15</span>
+      </div>
+      <div class="timeline-meta">Owner: Soroush Soleimani &bull; Repo: <a href="https://soroushsoleimani.github.io/persian-vits-demo/" target="_blank" rel="noopener">persian-vits-demo (main)</a></div>
+      <div class="timeline-body">
+        <strong>Test Goal:</strong> Upgrade pretrained Persian Piper VITS (<code>mana.ckpt</code>) with 3 zero-init modules (<code>ProsodyEnhancedEmbedding</code>, <code>DurationPredictorAdapter</code>, <code>InvertibleFlowAttentionCoupling</code>) guaranteeing <code>Step-0 Diff = 0.0</code>, and evaluate on 5 challenging Persian sentences (homographs, tanvin, tashdid, ezafe, question intonation) via Whisper ASR.
+        <ul>
+          <li><strong>Result:</strong> Average Whisper CER improved from <code>0.2598</code> &rarr; <code>0.2255</code>; exported 65.08 MB dynamic ONNX model.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-card">
+      <div class="timeline-header">
+        <span class="timeline-title">Test 3: Interrupt Handling, Word Stress &amp; Doubled-Letter Tashdid Verification</span>
+        <span class="timeline-date">2026-11-19</span>
+      </div>
+      <div class="timeline-meta">Owner: Soroush Soleimani &bull; Branch: <code>pipeline-test-interrupt-stress</code> &bull; <a href="https://soroushsoleimani.github.io/persian-vits-demo/interrupt-stress/" target="_blank" rel="noopener">Live Showcase</a></div>
+      <div class="timeline-body">
+        <strong>Test Goal:</strong> Verify pipeline interrupt handling, word-level stress placement (e.g., <em>hatman</em> / tanvin adverbs), and doubled-letter Tashdid gemination inside full Persian carrier sentences with clean ONNX audio synthesis.
+      </div>
+    </div>
+
+    <div class="timeline-card">
+      <div class="timeline-header">
+        <span class="timeline-title">Test 4: Repr. 2 Alignment (C &amp; @) + Complete 5-Part Pipeline Benchmark</span>
+        <span class="timeline-date">2026-11-21</span>
+      </div>
+      <div class="timeline-meta">Owner: Soroush Soleimani &bull; Branches: <code>g2p-homograph-finetune</code>, <code>full-persian-tts-pipeline</code> &bull; <a href="https://soroushsoleimani.github.io/persian-vits-demo/full-pipeline/" target="_blank" rel="noopener">Live Showcase</a></div>
+      <div class="timeline-body">
+        <strong>Test Goal:</strong> Align dataset labels to native <code>Homo-GE2PE</code> Repr. 2 (<code>C</code> and <code>@</code>), fix TTS synthesis pauses/PAD/punctuation, and run end-to-end tests across all pipeline blocks (D, 1&ndash;9, T1&ndash;T3) with 6 natural benchmark TTS outputs.
+      </div>
+    </div>
+
+    <div class="timeline-card">
+      <div class="timeline-header">
+        <span class="timeline-title">Test 5: 80/20 Unseen Split Homo-GE2PE Fine-Tuning &amp; Pipeline Alignment</span>
+        <span class="timeline-date">2026-11-24</span>
+      </div>
+      <div class="timeline-meta">Owner: Soroush Soleimani &bull; Branch: <code>homo-g2p-full-dataset-finetune</code></div>
+      <div class="timeline-body">
+        <strong>Test Goal:</strong> Convert 5,186 clean sentences across 8 micro-level Repr. 1&rarr;2 rules, fine-tune <code>Homo-GE2PE</code> for 8 epochs, and align the codebase with the full diagram (Persian numbers/dates/abbrev normalizer, <code>word/lemma</code> split, Common Voice fa loader, chunked ONNX inference &amp; silence trim).
+        <ul>
+          <li><strong>Result (1,056 unseen test sentences):</strong> PER dropped <code>0.0417 &rarr; 0.0305</code>, Word Exact Acc rose <code>78.63% &rarr; 83.60%</code>, Homograph Acc rose <code>40.34% &rarr; 46.50%</code>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-card">
+      <div class="timeline-header">
+        <span class="timeline-title">Test 6: Persian Stress Homograph Disambiguation &amp; G2P vs Base Evaluation</span>
+        <span class="timeline-date">2026-11-27</span>
+      </div>
+      <div class="timeline-meta">Owner: Soroush Soleimani &bull; Branch: <code>homo-g2p-full-dataset-finetune</code></div>
+      <div class="timeline-body">
+        <strong>Test Goal:</strong> Add explicit <code>'</code> stress markers in Repr. 2 and <code>PROSODY_TAGS["STRESS"]</code> for Persian stress homographs (<em>ماهی, مردی, خوبی, شیرینی, ولی, آقا</em>), and benchmark Upgraded G2P vs Base G2P across PER, WER, Stressed PER, Word Acc, Stressed Word Acc, and Homograph Acc.
+        <ul>
+          <li><strong>Result (10-sentence benchmark):</strong> PER <code>0.2842 &rarr; 0.0632</code>, WER <code>0.8421 &rarr; 0.1842</code>, Stressed Word Acc <code>10.53% &rarr; 78.95%</code>, Homograph &amp; Stress Acc <code>10.0% &rarr; 100.0%</code>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-card">
+      <div class="timeline-header">
+        <span class="timeline-title">Test 7: Private 5-Module Team Pipeline Repository Setup</span>
+        <span class="timeline-date">2026-12-05</span>
+      </div>
+      <div class="timeline-meta">Owner: Soroush Soleimani &bull; Repo: <code>persian-tts-pipeline</code> (Private, 3 branches: <code>base-before-finetune</code>, <code>upgraded-after-finetune</code>, <code>workspace-eval-and-updates</code>)</div>
+      <div class="timeline-body">
+        <strong>Test Goal:</strong> Structure the full pipeline into 5 numbered modules (<code>1_Text_Preprocessing_and_G2P</code> to <code>5_Decoding_Export_and_Inference</code>) with read-only reference branches and an active workspace branch for team evaluation.
+      </div>
+    </div>
+
+    <div class="timeline-card">
+      <div class="timeline-header">
+        <span class="timeline-title">Test 8: Persian ESPnet2 Full-Band VITS 60k Quality Evaluation (44.1 kHz)</span>
+        <span class="timeline-date">2026-12-09</span>
+      </div>
+      <div class="timeline-meta">Owner: Melika Parhiz &bull; <a href="https://www.kaggle.com/code/melikaparhiz/persian-espnet2-vits-quality-60k" target="_blank" rel="noopener">Kaggle Run</a> &bull; Samples added above (#5)</div>
+      <div class="timeline-body">
+        <strong>Test Goal:</strong> Train ESPnet2 full-band VITS on 8,000 ManaTTS utterances for 60,000 iterations and compare Crisp, Balanced, and Expressive inference profiles on 3 held-out Persian utterances (9 playable WAVs).
       </div>
     </div>
 

@@ -1,0 +1,16 @@
+{
+  "status": "training_and_synthesis_completed",
+  "language": "Persian (fa)",
+  "architecture": "ESPnet2 full-band VITS",
+  "training_iterations": 60000,
+  "training_samples": 8000,
+  "sample_rate_hz": 44100,
+  "audio_format": "PCM 16-bit mono WAV",
+  "inference_profiles": {
+    "Crisp": {"noise_scale": 0.25, "noise_scale_dur": 0.60},
+    "Balanced": {"noise_scale": 0.40, "noise_scale_dur": 0.70},
+    "Expressive": {"noise_scale": 0.55, "noise_scale_dur": 0.80}
+  },
+  "included_wav_files": 9,
+  "kaggle_run": "https://www.kaggle.com/code/melikaparhiz/persian-espnet2-vits-quality-60k"
+}

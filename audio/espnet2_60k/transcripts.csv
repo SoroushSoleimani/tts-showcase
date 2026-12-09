@@ -1,0 +1,10 @@
+file,profile,utterance_id,transcript
+decode_crisp_60k__manatts_1-112_3ae7d2122b.wav,Crisp,manatts_1-112_3ae7d2122b,"به صورت چاپ درشت‌خط برای افراد کم‌بینا"
+decode_balanced_60k__manatts_1-112_3ae7d2122b.wav,Balanced,manatts_1-112_3ae7d2122b,"به صورت چاپ درشت‌خط برای افراد کم‌بینا"
+decode_expressive_60k__manatts_1-112_3ae7d2122b.wav,Expressive,manatts_1-112_3ae7d2122b,"به صورت چاپ درشت‌خط برای افراد کم‌بینا"
+decode_crisp_60k__manatts_1-7_4fb68df5cf.wav,Crisp,manatts_1-7_4fb68df5cf,"دروغ چرا، به نظر نگارنده"
+decode_balanced_60k__manatts_1-7_4fb68df5cf.wav,Balanced,manatts_1-7_4fb68df5cf,"دروغ چرا، به نظر نگارنده"
+decode_expressive_60k__manatts_1-7_4fb68df5cf.wav,Expressive,manatts_1-7_4fb68df5cf,"دروغ چرا، به نظر نگارنده"
+decode_crisp_60k__manatts_104-48_ad27f57977.wav,Crisp,manatts_104-48_ad27f57977,"بر اساس آموزش‌هایی که به ما داده‌شده است؛ گلبال یک ورزش بی‌هوازی به حساب می‌آید که تمام پارامترهای آمادگی جسمانی را باید در بر داشته باشد."
+decode_balanced_60k__manatts_104-48_ad27f57977.wav,Balanced,manatts_104-48_ad27f57977,"بر اساس آموزش‌هایی که به ما داده‌شده است؛ گلبال یک ورزش بی‌هوازی به حساب می‌آید که تمام پارامترهای آمادگی جسمانی را باید در بر داشته باشد."
+decode_expressive_60k__manatts_104-48_ad27f57977.wav,Expressive,manatts_104-48_ad27f57977,"بر اساس آموزش‌هایی که به ما داده‌شده است؛ گلبال یک ورزش بی‌هوازی به حساب می‌آید که تمام پارامترهای آمادگی جسمانی را باید در بر داشته باشد."
