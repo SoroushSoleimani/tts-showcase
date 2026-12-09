@@ -175,6 +175,32 @@
       color: #374151;
       margin-right: 6px;
     }
+    .chart-img {
+      width: 100%;
+      height: auto;
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+      margin-top: 14px;
+      background: #ffffff;
+    }
+    table.metrics {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: 0.88rem;
+    }
+    table.metrics th, table.metrics td {
+      border: 1px solid #e5e7eb;
+      padding: 8px 10px;
+      text-align: center;
+    }
+    table.metrics th {
+      background: #f9fafb;
+      font-weight: 600;
+    }
+    table.metrics td:first-child, table.metrics th:first-child {
+      text-align: left;
+    }
     @media (max-width: 720px) {
       .grid-2, .grid-3 {
         grid-template-columns: 1fr;
@@ -339,6 +365,214 @@
           </div>
         </div>
       </div>
+    </div>
+
+    <!-- Output 6: Soroush Soleimani - Tashdid, Tanvin, Homograph & Question Showcase (2026-11-15 / 2026-11-19) -->
+    <div class="item">
+      <h2>6. Tashdid, Tanvin, Homograph &amp; Question Prosody Tests (Piper + 3 Zero-Init Upgrades)</h2>
+      <div class="author">By: Soroush Soleimani &bull; 2026-11-15 &ndash; 2026-11-19</div>
+      <div class="desc">
+        <strong>Test Goal:</strong> Verify doubled-letter Tashdid gemination (<em>شکی، معلم، محبت، دقت، تشکر</em>), tanvin stress (<em>حتما</em>), homograph disambiguation (<em>کرم، مرد، مهر، سمت</em>), Ezafe, and question intonation using <code>ProsodyEnhancedEmbedding</code> + <code>DurationPredictorAdapter</code> + <code>InvertibleFlowAttentionCoupling</code>.
+        Average Whisper ASR CER improved from <code>0.2598</code> &rarr; <code>0.2255</code>.
+      </div>
+      <div class="links">
+        <a href="https://soroushsoleimani.github.io/persian-vits-demo/" target="_blank" rel="noopener">persian-vits-demo (Main Showcase)</a>
+        &bull;
+        <a href="https://soroushsoleimani.github.io/persian-vits-demo/interrupt-stress/" target="_blank" rel="noopener">Interrupt &amp; Word-Stress Subpage</a>
+      </div>
+
+      <div class="grid-2">
+        <div class="audio-block">
+          <span class="audio-label">All 5 Sentences Combined &mdash; Before (espeak-ng + Base Piper)</span>
+          <audio controls src="audio/tashdid_5sent/all_5_before.wav"></audio>
+        </div>
+        <div class="audio-block">
+          <span class="audio-label">All 5 Sentences Combined &mdash; After (Homo-GE2PE + Upgraded ONNX)</span>
+          <audio controls src="audio/tashdid_5sent/all_5_after.wav"></audio>
+        </div>
+      </div>
+
+      <div class="utt-card">
+        <div class="utt-id">Sentence 1 &bull; Focus: hatman (tanvin) + karam-e vs kerm-e + Tashdid (shakki) &bull; CER: 0.3261 &rarr; 0.1739</div>
+        <div class="utt-persian">حتما در کرم مرد بزرگ شکی نیست، ولی کرم کوچک روی برگ درخت بود.</div>
+        <div class="grid-2">
+          <div class="audio-block">
+            <span class="audio-label">Before (sent1_before.wav)</span>
+            <audio controls src="audio/tashdid_5sent/sent1_before.wav"></audio>
+          </div>
+          <div class="audio-block">
+            <span class="audio-label">After (sent1_after.wav)</span>
+            <audio controls src="audio/tashdid_5sent/sent1_after.wav"></audio>
+          </div>
+        </div>
+      </div>
+
+      <div class="utt-card">
+        <div class="utt-id">Sentence 2 &bull; Focus: hatman + mard-e vs mord + Tashdid+Ezafe (mo'allem-e)</div>
+        <div class="utt-persian">آن مرد جوان که معلم مدرسه بود، حتما دیروز در حادثه مرد.</div>
+        <div class="grid-2">
+          <div class="audio-block">
+            <span class="audio-label">Before (sent2_before.wav)</span>
+            <audio controls src="audio/tashdid_5sent/sent2_before.wav"></audio>
+          </div>
+          <div class="audio-block">
+            <span class="audio-label">After (sent2_after.wav)</span>
+            <audio controls src="audio/tashdid_5sent/sent2_after.wav"></audio>
+          </div>
+        </div>
+      </div>
+
+      <div class="utt-card">
+        <div class="utt-id">Sentence 3 &bull; Focus: hatman + mohr-e vs mehr + Tashdid (mohabbat) + Question &bull; CER: 0.3061 &rarr; 0.2245</div>
+        <div class="utt-persian">آیا مهر استاد دانشگاه حتما با مهر و محبت بر برگه امتحان زده شد؟</div>
+        <div class="grid-2">
+          <div class="audio-block">
+            <span class="audio-label">Before (sent3_before.wav)</span>
+            <audio controls src="audio/tashdid_5sent/sent3_before.wav"></audio>
+          </div>
+          <div class="audio-block">
+            <span class="audio-label">After (sent3_after.wav)</span>
+            <audio controls src="audio/tashdid_5sent/sent3_after.wav"></audio>
+          </div>
+        </div>
+      </div>
+
+      <div class="utt-card">
+        <div class="utt-id">Sentence 4 &bull; Focus: hatman + semat-e vs samt-e + Tashdid (deqqat)</div>
+        <div class="utt-persian">مدیر جدید در سمت ریاست، حتما با دقت به سمت اتاق جلسات رفت.</div>
+        <div class="grid-2">
+          <div class="audio-block">
+            <span class="audio-label">Before (sent4_before.wav)</span>
+            <audio controls src="audio/tashdid_5sent/sent4_before.wav"></audio>
+          </div>
+          <div class="audio-block">
+            <span class="audio-label">After (sent4_after.wav)</span>
+            <audio controls src="audio/tashdid_5sent/sent4_after.wav"></audio>
+          </div>
+        </div>
+      </div>
+
+      <div class="utt-card">
+        <div class="utt-id">Sentence 5 &bull; Focus: hatman + Tashdid+Ezafe (mo'allem-e, tashakkor-e) + Question &bull; CER: 0.3636 &rarr; 0.2182</div>
+        <div class="utt-persian">معلم خوب پس از تشکر فراوان، حتما داستان شیر جنگل را با صدای بلند خواند؟</div>
+        <div class="grid-2">
+          <div class="audio-block">
+            <span class="audio-label">Before (sent5_before.wav)</span>
+            <audio controls src="audio/tashdid_5sent/sent5_before.wav"></audio>
+          </div>
+          <div class="audio-block">
+            <span class="audio-label">After (sent5_after.wav)</span>
+            <audio controls src="audio/tashdid_5sent/sent5_after.wav"></audio>
+          </div>
+        </div>
+      </div>
+
+      <img class="chart-img" src="assets/five_sentences_comparison.png" alt="5-Sentence Spectrogram and Whisper CER Comparison">
+      <img class="chart-img" src="assets/training_curves.png" alt="VITS Fine-Tuning Training Curves">
+    </div>
+
+    <!-- Output 7: 80/20 Unseen Split Homo-GE2PE Fine-Tuning (2026-11-24) -->
+    <div class="item">
+      <h2>7. 80/20 Unseen Split Homo-GE2PE Fine-Tuning &amp; Audio Samples</h2>
+      <div class="author">By: Soroush Soleimani &bull; 2026-11-24</div>
+      <div class="desc">
+        <strong>Test Goal:</strong> Convert 5,186 clean sentences across 8 micro-level Repr. 1&rarr;2 rules, fine-tune <code>Homo-GE2PE</code> (8 epochs on 4,130 train / 1,056 unseen test), and synthesize 8 held-out &amp; seen homograph pairs (<em>ابر، اجر، اره، سمت</em>) through the upgraded ONNX model.
+        On 1,056 unseen sentences: PER <code>0.0417 &rarr; 0.0305</code>, Word Exact Acc <code>78.63% &rarr; 83.60%</code>, Homograph Acc <code>40.34% &rarr; 46.50%</code>.
+      </div>
+      <img class="chart-img" src="assets/g2p80_training_curves.png" alt="80/20 Homo-GE2PE Training Curves">
+
+      <div class="utt-card">
+        <div class="utt-id">Test 1 (TRAIN Seen) &bull; Homograph: ابر</div>
+        <div class="utt-persian">ابرقدرت‌ها به کشورها رحمی ندارند</div>
+        <div class="grid-2">
+          <div class="audio-block"><span class="audio-label">Before</span><audio controls src="audio/g2p80/g2p80_test1_before.wav"></audio></div>
+          <div class="audio-block"><span class="audio-label">After</span><audio controls src="audio/g2p80/g2p80_test1_after.wav"></audio></div>
+        </div>
+      </div>
+      <div class="utt-card">
+        <div class="utt-id">Test 2 (TEST Held-Out) &bull; Homograph: ابری</div>
+        <div class="utt-persian">بر فراز اسمان ابری ندیدم</div>
+        <div class="grid-2">
+          <div class="audio-block"><span class="audio-label">Before</span><audio controls src="audio/g2p80/g2p80_test2_before.wav"></audio></div>
+          <div class="audio-block"><span class="audio-label">After</span><audio controls src="audio/g2p80/g2p80_test2_after.wav"></audio></div>
+        </div>
+      </div>
+      <div class="utt-card">
+        <div class="utt-id">Test 3 (TRAIN Seen) &bull; Homograph: اجرها (آجر)</div>
+        <div class="utt-persian">این اجرها به دلیل قدمت زیاد، ارزش تاریخی دارند.</div>
+        <div class="grid-2">
+          <div class="audio-block"><span class="audio-label">Before</span><audio controls src="audio/g2p80/g2p80_test3_before.wav"></audio></div>
+          <div class="audio-block"><span class="audio-label">After</span><audio controls src="audio/g2p80/g2p80_test3_after.wav"></audio></div>
+        </div>
+      </div>
+      <div class="utt-card">
+        <div class="utt-id">Test 4 (TEST Held-Out) &bull; Homograph: اجر (پاداش)</div>
+        <div class="utt-persian">خداوند اجر ادمای خوب را میدهد</div>
+        <div class="grid-2">
+          <div class="audio-block"><span class="audio-label">Before</span><audio controls src="audio/g2p80/g2p80_test4_before.wav"></audio></div>
+          <div class="audio-block"><span class="audio-label">After</span><audio controls src="audio/g2p80/g2p80_test4_after.wav"></audio></div>
+        </div>
+      </div>
+      <div class="utt-card">
+        <div class="utt-id">Test 5 (TRAIN Seen) &bull; Homograph: اره (آره)</div>
+        <div class="utt-persian">لطفا بگو این حرفی که زدی کاملا درست بود؟ اره یا نه؟</div>
+        <div class="grid-2">
+          <div class="audio-block"><span class="audio-label">Before</span><audio controls src="audio/g2p80/g2p80_test5_before.wav"></audio></div>
+          <div class="audio-block"><span class="audio-label">After</span><audio controls src="audio/g2p80/g2p80_test5_after.wav"></audio></div>
+        </div>
+      </div>
+      <div class="utt-card">
+        <div class="utt-id">Test 6 (TEST Held-Out) &bull; Homograph: اره (ابزار)</div>
+        <div class="utt-persian">هرس کردن درختان با اره‌های مخصوص باغبانی انجام می‌شود.</div>
+        <div class="grid-2">
+          <div class="audio-block"><span class="audio-label">Before</span><audio controls src="audio/g2p80/g2p80_test6_before.wav"></audio></div>
+          <div class="audio-block"><span class="audio-label">After</span><audio controls src="audio/g2p80/g2p80_test6_after.wav"></audio></div>
+        </div>
+      </div>
+      <div class="utt-card">
+        <div class="utt-id">Test 7 (TRAIN Seen) &bull; Homograph: سمت (جهت)</div>
+        <div class="utt-persian">باغ گیاه‌شناسی سمت پارک جنگلی قرار دارد.</div>
+        <div class="grid-2">
+          <div class="audio-block"><span class="audio-label">Before</span><audio controls src="audio/g2p80/g2p80_test7_before.wav"></audio></div>
+          <div class="audio-block"><span class="audio-label">After</span><audio controls src="audio/g2p80/g2p80_test7_after.wav"></audio></div>
+        </div>
+      </div>
+      <div class="utt-card">
+        <div class="utt-id">Test 8 (TEST Held-Out) &bull; Homograph: سمت (مقام)</div>
+        <div class="utt-persian">جنرال ارشد به سمت فرماندهی نیروهای ناتو منصوب شد</div>
+        <div class="grid-2">
+          <div class="audio-block"><span class="audio-label">Before</span><audio controls src="audio/g2p80/g2p80_test8_before.wav"></audio></div>
+          <div class="audio-block"><span class="audio-label">After</span><audio controls src="audio/g2p80/g2p80_test8_after.wav"></audio></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Output 8: Persian Stress Homograph & G2P vs Base Benchmark (2026-11-27) -->
+    <div class="item">
+      <h2>8. Persian Stress Homograph &amp; G2P vs Base Evaluation (PER / WER / Accuracy)</h2>
+      <div class="author">By: Soroush Soleimani &bull; 2026-11-27</div>
+      <div class="desc">
+        <strong>Test Goal:</strong> Disambiguate Persian stress homographs (<em>ماهی, مردی, خوبی, شیرینی, ولی, آقا</em>) using explicit <code>'</code> markers in Repr. 2 and <code>PROSODY_TAGS["STRESS"]</code>, and benchmark Upgraded G2P vs Base G2P across 10 curated sentences.
+      </div>
+      <img class="chart-img" src="assets/g2p_vs_base_chart.svg" alt="Persian G2P Evaluation Chart: Base vs Upgraded">
+      <table class="metrics">
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th>Base G2P</th>
+            <th>Upgraded G2P</th>
+            <th>Delta vs Base</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>PER</strong> (Lower is better)</td><td>0.2842 (28.42%)</td><td>0.0632 (6.32%)</td><td>-0.2210</td></tr>
+          <tr><td><strong>WER</strong> (Lower is better)</td><td>0.8421 (84.21%)</td><td>0.1842 (18.42%)</td><td>-0.6579</td></tr>
+          <tr><td><strong>Stressed PER</strong> (Lower is better)</td><td>0.3594 (35.94%)</td><td>0.0645 (6.45%)</td><td>-0.2949</td></tr>
+          <tr><td><strong>Word Exact Accuracy</strong></td><td>15.79%</td><td>81.58%</td><td>+65.79%</td></tr>
+          <tr><td><strong>Stressed Word Accuracy</strong></td><td>10.53%</td><td>78.95%</td><td>+68.42%</td></tr>
+          <tr><td><strong>Homograph &amp; Stress Accuracy</strong></td><td>10.0% (1/10)</td><td>100.0% (10/10)</td><td>+90.0%</td></tr>
+        </tbody>
+      </table>
     </div>
 
     <!-- Chronological Experiment & Test Log -->
