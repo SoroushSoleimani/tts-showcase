@@ -677,6 +677,92 @@
       </div>
     </div>
 
+    <div class="timeline-card" id="test-9-studio-wise-ft">
+      <div class="timeline-header">
+        <span class="timeline-title">Test 9: Studio-Vocoder WiSE-FT Calibration, P1&ndash;P4 Integration &amp; Full Baseline Comparison</span>
+        <span class="timeline-date">2026-12-28</span>
+      </div>
+      <div class="timeline-meta">Owner: <strong>Soroush Soleimani</strong> &bull; Date: <code>2026-12-28</code> &bull; Branch: <code>workspace-eval-and-updates</code> &bull; Release: <code>v1.0-onnx</code> (65 MB)</div>
+      <div class="timeline-body">
+        <strong>Test Goal:</strong> Integrate all 4 team modules (P1 G2P, P2 Encoding &amp; Prosody, P3 Duration &amp; MAS, P4 Bijective Flow), fix mid-sentence breath/pause artifacts and vocoder drift via <strong>Studio-Vocoder WiSE-FT calibration</strong> (<code>alpha_dec=0.0, alpha_backbone=0.28, alpha_adapters=0.35</code>) with continuous single-pass ONNX synthesis (<code>-20.0 dBFS</code>), and benchmark directly against the official baselines.
+        <ul>
+          <li><strong>P1 Benchmark (10 sentences):</strong> PER <code>26.84% &rarr; 0.00%</code>, WER <code>81.58% &rarr; 0.00%</code>, Homograph Acc <code>10.0% &rarr; 100.0%</code>, Stress F1 <code>17.65% &rarr; 100.0%</code>.</li>
+          <li><strong>P1 Unseen <code>v7</code> Test (1,357 sentences, offline fallback):</strong> PER <code>28.75% &rarr; 25.45%</code>, WER <code>95.30% &rarr; 77.32%</code>, Stress F1 <code>1.47% &rarr; 52.08%</code> (Neural ByT5 unseen PER: <code>4.17% &rarr; 3.05%</code>).</li>
+          <li><strong>P2&ndash;P4 Held-Out Validation (24 Mana-TTS clips):</strong> KL Div <code>3.502 &rarr; 3.145</code>, P3 Dur MAE <code>14.88 ms &rarr; 14.63 ms</code> (Pearson <code>r: 0.353 &rarr; 0.386</code>, MAS Monotonicity <code>100%</code>), P4 Train=Eval Bijectivity verified (<code>attn_drop = Identity()</code>).</li>
+          <li><strong>End-to-End Whisper ASR (<code>openai/whisper-small</code>, 5 hard sentences):</strong> Mean CER <code>22.71% &rarr; 18.87%</code> (&minus;3.84 pts; S1 halved <code>32.6% &rarr; 15.2%</code>), Mean WER <code>57.29% &rarr; 55.39%</code>, <code>6/6</code> stress minimal pairs hit.</li>
+        </ul>
+
+        <h3 style="margin-top:20px;margin-bottom:10px;">Studio-Vocoder WiSE-FT Audio Samples (Baseline vs. Upgraded)</h3>
+        <div class="audio-block">
+          <span class="audio-label">All 5 Benchmark Sentences Combined (Upgraded Studio WiSE-FT)</span>
+          <audio controls preload="metadata" src="audio/studio_wise_ft/all_5_after.wav"></audio>
+        </div>
+        <div class="grid-2">
+          <div class="audio-block">
+            <span class="audio-label">S1 — Before (Baseline Amir) · CER 32.6%</span>
+            <audio controls preload="metadata" src="audio/studio_wise_ft/sent1_before.wav"></audio>
+          </div>
+          <div class="audio-block">
+            <span class="audio-label">S1 — After (Studio WiSE-FT) · CER 15.2%</span>
+            <audio controls preload="metadata" src="audio/studio_wise_ft/sent1_after.wav"></audio>
+          </div>
+          <div class="audio-block">
+            <span class="audio-label">S2 — Before (Baseline Amir) · mard/mord</span>
+            <audio controls preload="metadata" src="audio/studio_wise_ft/sent2_before.wav"></audio>
+          </div>
+          <div class="audio-block">
+            <span class="audio-label">S2 — After (Studio WiSE-FT) · mˈarde / mˈord</span>
+            <audio controls preload="metadata" src="audio/studio_wise_ft/sent2_after.wav"></audio>
+          </div>
+          <div class="audio-block">
+            <span class="audio-label">S3 — Before (Baseline Amir) · CER 22.5%</span>
+            <audio controls preload="metadata" src="audio/studio_wise_ft/sent3_before.wav"></audio>
+          </div>
+          <div class="audio-block">
+            <span class="audio-label">S3 — After (Studio WiSE-FT) · CER 18.4%</span>
+            <audio controls preload="metadata" src="audio/studio_wise_ft/sent3_after.wav"></audio>
+          </div>
+          <div class="audio-block">
+            <span class="audio-label">S4 — Before (Baseline Amir) · semat/samt</span>
+            <audio controls preload="metadata" src="audio/studio_wise_ft/sent4_before.wav"></audio>
+          </div>
+          <div class="audio-block">
+            <span class="audio-label">S4 — After (Studio WiSE-FT) · semˈate / sˈamte</span>
+            <audio controls preload="metadata" src="audio/studio_wise_ft/sent4_after.wav"></audio>
+          </div>
+          <div class="audio-block">
+            <span class="audio-label">S5 — Before (Baseline Amir) · CER 30.9%</span>
+            <audio controls preload="metadata" src="audio/studio_wise_ft/sent5_before.wav"></audio>
+          </div>
+          <div class="audio-block">
+            <span class="audio-label">S5 — After (Studio WiSE-FT) · CER 23.6%</span>
+            <audio controls preload="metadata" src="audio/studio_wise_ft/sent5_after.wav"></audio>
+          </div>
+          <div class="audio-block">
+            <span class="audio-label">Stress Pair: ماهی قرمز بود (mɑhˈi — fish)</span>
+            <audio controls preload="metadata" src="audio/studio_wise_ft/stress1_mahi_fish_after.wav"></audio>
+          </div>
+          <div class="audio-block">
+            <span class="audio-label">Stress Pair: ماهی دو بار رفت (mˈɑhi — monthly)</span>
+            <audio controls preload="metadata" src="audio/studio_wise_ft/stress2_mahi_monthly_after.wav"></audio>
+          </div>
+        </div>
+
+        <h3 style="margin-top:22px;margin-bottom:10px;">Key Evaluation Charts (Baseline vs. Upgraded)</h3>
+        <div style="display:grid;gap:14px;">
+          <img src="assets/chart1_p1_benchmark_10.png" alt="Chart 1: P1 10-Sentence Benchmark" style="width:100%;border:1px solid #e5e7eb;border-radius:8px;background:#fff;">
+          <img src="assets/chart2_p1_v7_heldout.png" alt="Chart 2: P1 Unseen v7 Test" style="width:100%;border:1px solid #e5e7eb;border-radius:8px;background:#fff;">
+          <img src="assets/chart3_p1_stress_prf.png" alt="Chart 3: Stress Precision Recall F1" style="width:100%;border:1px solid #e5e7eb;border-radius:8px;background:#fff;">
+          <img src="assets/chart4_byt5_finetune_before_after.png" alt="Chart 4: ByT5 Homo-GE2PE Fine-Tuning" style="width:100%;border:1px solid #e5e7eb;border-radius:8px;background:#fff;">
+          <img src="assets/chart5_p2_prosody_f1_v7.png" alt="Chart 5: P2 Prosody F1 on Unseen v7" style="width:100%;border:1px solid #e5e7eb;border-radius:8px;background:#fff;">
+          <img src="assets/chart6_e2e_asr_and_pauses.png" alt="Chart 6: End-to-End Whisper ASR CER and WER" style="width:100%;border:1px solid #e5e7eb;border-radius:8px;background:#fff;">
+          <img src="assets/p2_p3_before_after_curves.png" alt="P2 & P3 Before vs After Checkpoint Evaluation" style="width:100%;border:1px solid #e5e7eb;border-radius:8px;background:#fff;">
+          <img src="assets/flow_p4_curves.png" alt="P4 Normalizing Flow Curves" style="width:100%;border:1px solid #e5e7eb;border-radius:8px;background:#fff;">
+          <img src="assets/five_sentences_comparison.png" alt="5-Sentence Waveform and 80-Bin Log-Mel Comparison" style="width:100%;border:1px solid #e5e7eb;border-radius:8px;background:#fff;">
+        </div>
+      </div>
+    </div>
+
   </div>
 </body>
 </html>
